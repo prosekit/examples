@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "prosekit": "^0.23.7",
+    "prosekit": "^0.23.8",
     "solid-js": "^1.9.20"
   },
   "devDependencies": {
