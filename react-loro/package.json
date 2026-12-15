@@ -11,7 +11,7 @@
   "dependencies": {
     "loro-crdt": "^1.19.1",
     "loro-prosemirror": "^0.4.4",
-    "prosekit": "^0.23.7",
+    "prosekit": "^0.23.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
