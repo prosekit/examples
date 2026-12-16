@@ -9,17 +9,17 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "preact": "^11.2.0",
+    "preact": "^11.3.0",
     "prosekit": "^0.23.8"
   },
   "devDependencies": {
     "@egoist/tailwindcss-icons": "^1.9.2",
-    "@iconify-json/lucide": "^1.2.161",
+    "@iconify-json/lucide": "^1.2.165",
     "@preact/preset-vite": "^2.10.6",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.4.0"
+    "vite": "^8.4.2"
   }
 }
