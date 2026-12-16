@@ -10,12 +10,12 @@
     "preview": "nuxt preview"
   },
   "dependencies": {
-    "nuxt": "^4.7.0",
-    "vue": "^3.5.46"
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47"
   },
   "devDependencies": {
     "@egoist/tailwindcss-icons": "^1.9.2",
-    "@iconify-json/lucide": "^1.2.161",
+    "@iconify-json/lucide": "^1.2.165",
     "@tailwindcss/vite": "^4.3.5",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
