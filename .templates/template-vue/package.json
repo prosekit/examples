@@ -13,14 +13,14 @@
   },
   "devDependencies": {
     "@egoist/tailwindcss-icons": "^1.9.2",
-    "@iconify-json/lucide": "^1.2.165",
+    "@iconify-json/lucide": "^1.2.167",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vue/tsconfig": "^0.9.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.4.2",
-    "vue-tsc": "^3.4.1"
+    "vite": "^8.4.4",
+    "vue-tsc": "^3.4.2"
   }
 }
