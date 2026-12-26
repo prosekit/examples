@@ -1,3 +1,4 @@
+import type { JSX } from '@solidjs/web'
 import type { BasicExtension } from 'prosekit/basic'
 import { canUseRegexLookbehind } from 'prosekit/core'
 import { useEditor } from 'prosekit/solid'
@@ -6,7 +7,6 @@ import {
   AutocompletePositioner,
   AutocompleteRoot,
 } from 'prosekit/solid/autocomplete'
-import type { JSX } from 'solid-js'
 
 import SlashMenuEmpty from './slash-menu-empty.tsx'
 import SlashMenuItem from './slash-menu-item.tsx'

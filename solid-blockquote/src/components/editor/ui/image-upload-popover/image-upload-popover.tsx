@@ -1,3 +1,4 @@
+import type { JSX } from '@solidjs/web'
 import type { Uploader } from 'prosekit/extensions/file'
 import type { ImageExtension } from 'prosekit/extensions/image'
 import { useEditor } from 'prosekit/solid'
@@ -8,7 +9,7 @@ import {
   PopoverTrigger,
 } from 'prosekit/solid/popover'
 import type { OpenChangeEvent } from 'prosekit/web/popover'
-import { createSignal, createUniqueId, Show, type JSX } from 'solid-js'
+import { createSignal, createUniqueId, Show } from 'solid-js'
 
 import { Button } from '../button/index.ts'
 

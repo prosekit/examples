@@ -1,3 +1,4 @@
+import type { JSX } from '@solidjs/web'
 import type { BasicExtension } from 'prosekit/basic'
 import type { Union } from 'prosekit/core'
 import type { MentionExtension } from 'prosekit/extensions/mention'
@@ -9,7 +10,7 @@ import {
   AutocompletePositioner,
   AutocompleteRoot,
 } from 'prosekit/solid/autocomplete'
-import { For, type JSX } from 'solid-js'
+import { For } from 'solid-js'
 
 const regex = /#[\da-z]*$/i
 
@@ -20,7 +21,7 @@ export default function TagMenu(props: {
 
   const handleTagInsert = (id: number, label: string) => {
     editor().commands.insertMention({
-      id: id.toString(),
+      id: String(id),
       value: '#' + label,
       kind: 'tag',
     })

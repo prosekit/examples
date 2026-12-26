@@ -1,3 +1,4 @@
+import type { JSX } from '@solidjs/web'
 import { renderMermaidSVG, THEMES } from 'beautiful-mermaid'
 import {
   isCodeBlockPreviewHiddenDecoration,
@@ -6,7 +7,7 @@ import {
 } from 'prosekit/extensions/code-block'
 import { TextSelection } from 'prosekit/pm/state'
 import type { SolidNodeViewProps } from 'prosekit/solid'
-import { createMemo, For, Show, type JSX } from 'solid-js'
+import { createMemo, For, Show } from 'solid-js'
 
 export default function CodeBlockView(props: SolidNodeViewProps): JSX.Element {
   const attrs = () => props.node.attrs as CodeBlockAttrs
@@ -54,7 +55,7 @@ export default function CodeBlockView(props: SolidNodeViewProps): JSX.Element {
     <>
       <div
         class="relative mx-2 top-3 h-0 select-none overflow-visible text-xs data-preview:hidden"
-        contentEditable={false}
+        contenteditable="false"
         data-preview={showMermaidPreview() ? '' : undefined}
       >
         <select
@@ -82,7 +83,7 @@ export default function CodeBlockView(props: SolidNodeViewProps): JSX.Element {
         <div
           aria-label="Edit source"
           class="block py-2 overflow-auto"
-          contentEditable={false}
+          contenteditable="false"
           onMouseDown={focusSource}
         >
           <Show when={mermaidPreview().error}>

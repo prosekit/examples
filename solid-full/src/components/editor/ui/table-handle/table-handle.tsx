@@ -1,3 +1,4 @@
+import type { JSX } from '@solidjs/web'
 import type { Editor } from 'prosekit/core'
 import type { TableExtension } from 'prosekit/extensions/table'
 import { useEditorDerivedValue } from 'prosekit/solid'
@@ -15,7 +16,7 @@ import {
   TableHandleRowPopup,
   TableHandleRowPositioner,
 } from 'prosekit/solid/table-handle'
-import { Show, type JSX } from 'solid-js'
+import { Show } from 'solid-js'
 
 function getTableHandleState(editor: Editor<TableExtension>) {
   return {
@@ -111,7 +112,7 @@ export default function TableHandle(props: Props): JSX.Element {
                 <Show when={state().deleteTable.canExec}>
                   <MenuItem
                     class="relative min-w-32 scroll-my-1 rounded-sm px-3 py-1.5 flex items-center justify-between gap-8 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 hover:data-[disabled=true]:opacity-50 data-danger:text-red-500 box-border cursor-default select-none whitespace-nowrap outline-hidden data-highlighted:bg-gray-100 dark:data-highlighted:bg-gray-800"
-                    attr:data-danger=""
+                    data-danger=""
                     onSelect={() => state().deleteTable.command()}
                   >
                     <span>Delete Table</span>
@@ -171,7 +172,7 @@ export default function TableHandle(props: Props): JSX.Element {
                 <Show when={state().deleteTable.canExec}>
                   <MenuItem
                     class="relative min-w-32 scroll-my-1 rounded-sm px-3 py-1.5 flex items-center justify-between gap-8 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 hover:data-[disabled=true]:opacity-50 data-danger:text-red-500 box-border cursor-default select-none whitespace-nowrap outline-hidden data-highlighted:bg-gray-100 dark:data-highlighted:bg-gray-800"
-                    attr:data-danger=""
+                    data-danger=""
                     onSelect={() => state().deleteTable.command()}
                   >
                     <span>Delete Table</span>
