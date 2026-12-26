@@ -12,7 +12,7 @@
     "loro-crdt": "^1.21.1",
     "loro-prosemirror": "^0.4.4",
     "preact": "^11.3.0",
-    "prosekit": "^0.23.9"
+    "prosekit": "^0.24.0"
   },
   "devDependencies": {
     "@egoist/tailwindcss-icons": "^1.9.2",

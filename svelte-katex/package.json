@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "katex": "^0.19.1",
-    "prosekit": "^0.23.9"
+    "prosekit": "^0.24.0"
   },
   "devDependencies": {
     "@egoist/tailwindcss-icons": "^1.9.2",
