@@ -1,3 +1,4 @@
+import type { JSX } from '@solidjs/web'
 import type { BasicExtension } from 'prosekit/basic'
 import { canUseRegexLookbehind, type Union } from 'prosekit/core'
 import type { MentionExtension } from 'prosekit/extensions/mention'
@@ -9,7 +10,7 @@ import {
   AutocompletePositioner,
   AutocompleteRoot,
 } from 'prosekit/solid/autocomplete'
-import { For, type JSX } from 'solid-js'
+import { For } from 'solid-js'
 
 // Match inputs like "@", "@foo", "@foo bar" etc. Do not match "@ foo".
 const regex = new RegExp(
@@ -28,7 +29,7 @@ export default function UserMenu(props: {
 
   const handleUserInsert = (id: number, username: string) => {
     editor().commands.insertMention({
-      id: id.toString(),
+      id: String(id),
       value: '@' + username,
       kind: 'user',
     })

@@ -1,10 +1,11 @@
+import type { JSX } from '@solidjs/web'
 import {
   defineSearchStatusHandler,
   type SearchCommandsExtension,
   type SearchStatus,
 } from 'prosekit/extensions/search'
 import { useEditor, useExtension } from 'prosekit/solid'
-import { createEffect, createSignal, type JSX } from 'solid-js'
+import { createEffect, createSignal } from 'solid-js'
 
 import { Button } from '../button/index.ts'
 
@@ -28,16 +29,19 @@ export default function Search(props: { onClose?: VoidFunction }): JSX.Element {
 
   const editor = useEditor<SearchCommandsExtension>()
 
-  createEffect(() => {
-    editor().commands.setSearchQuery({
+  createEffect(
+    () => ({
       search: searchText(),
       replace: replaceText(),
       caseSensitive: caseSensitive(),
       wholeWord: wholeWord(),
       regexp: regexp(),
       literal: literal(),
-    })
-  })
+    }),
+    (query) => {
+      editor().commands.setSearchQuery(query)
+    },
+  )
 
   const handleSearchKeyDown = (event: KeyboardEvent) => {
     if (isEnter(event)) {
@@ -63,7 +67,7 @@ export default function Search(props: { onClose?: VoidFunction }): JSX.Element {
     <div class="z-2 box-border border-gray-200 dark:border-gray-800 border-solid border-l-0 border-r-0 border-t-0 border-b grid grid-cols-[min-content_1fr_min-content] gap-2 p-2">
       <Button tooltip="Toggle Replace" onClick={toggleReplace}>
         <span
-          attr:data-rotate={showReplace() ? '' : undefined}
+          data-rotate={showReplace() ? '' : undefined}
           class="i-lucide-chevron-right size-5 block transition-transform data-rotate:rotate-90"
         />
       </Button>
