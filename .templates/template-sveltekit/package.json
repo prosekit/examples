@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "@egoist/tailwindcss-icons": "^1.9.2",
-    "@iconify-json/lucide": "^1.2.167",
+    "@iconify-json/lucide": "^1.2.168",
     "@sveltejs/adapter-auto": "^10.0.0",
     "@sveltejs/kit": "^3.5.3",
     "@sveltejs/ts-content-mapper": "^0.2.2",

@@ -11,14 +11,14 @@
   "dependencies": {
     "beautiful-mermaid": "^1.1.3",
     "katex": "^0.19.1",
-    "next": "^16.5.2",
+    "next": "^16.5.3",
     "prosekit": "^0.24.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@egoist/tailwindcss-icons": "^1.9.2",
-    "@iconify-json/lucide": "^1.2.167",
+    "@iconify-json/lucide": "^1.2.168",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
