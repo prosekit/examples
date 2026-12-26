@@ -17,7 +17,7 @@ const editor = useEditor<Union<[MentionExtension, BasicExtension]>>()
 
 function handleTagInsert(id: number, label: string) {
   editor.value.commands.insertMention({
-    id: id.toString(),
+    id: String(id),
     value: '#' + label,
     kind: 'tag',
   })

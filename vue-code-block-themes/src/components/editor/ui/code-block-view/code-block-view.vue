@@ -71,7 +71,7 @@ function bindContentRef(
 <template>
   <div
     class="relative mx-2 top-3 h-0 select-none overflow-visible text-xs data-preview:hidden"
-    contentEditable="false"
+    contenteditable="false"
     :data-preview="showMermaidPreview ? '' : undefined"
   >
     <select
@@ -102,7 +102,7 @@ function bindContentRef(
     v-if="showMermaidPreview"
     aria-label="Edit source"
     class="block py-2 overflow-auto"
-    contentEditable="false"
+    contenteditable="false"
     @mousedown="focusSource"
   >
     <pre v-if="mermaidPreview.error">{{ mermaidPreview.error.message }}</pre>

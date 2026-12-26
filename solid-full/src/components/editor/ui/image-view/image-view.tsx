@@ -1,8 +1,9 @@
+import type { JSX } from '@solidjs/web'
 import { UploadTask } from 'prosekit/extensions/file'
 import type { ImageAttrs } from 'prosekit/extensions/image'
 import type { SolidNodeViewProps } from 'prosekit/solid'
 import { ResizableHandle, ResizableRoot } from 'prosekit/solid/resizable'
-import { createEffect, createSignal, onCleanup, Show, type JSX } from 'solid-js'
+import { createEffect, createSignal, Show } from 'solid-js'
 
 export default function ImageView(props: SolidNodeViewProps): JSX.Element {
   const attrs = () => props.node.attrs as ImageAttrs
@@ -13,30 +14,33 @@ export default function ImageView(props: SolidNodeViewProps): JSX.Element {
   const [error, setError] = createSignal<string | undefined>()
   const [progress, setProgress] = createSignal(0)
 
-  createEffect(() => {
-    if (!uploading()) return
+  createEffect(
+    () => (uploading() ? url() : undefined),
+    (uploadingUrl) => {
+      if (!uploadingUrl) return
 
-    const uploadTask = UploadTask.get<string>(url())
-    if (!uploadTask) return
+      const uploadTask = UploadTask.get<string>(uploadingUrl)
+      if (!uploadTask) return
 
-    let canceled = false
+      let canceled = false
 
-    uploadTask.finished.catch((err) => {
-      if (canceled) return
-      setError(String(err))
-    })
-    const unsubscribeProgress = uploadTask.subscribeProgress(
-      ({ loaded, total }) => {
+      uploadTask.finished.catch((err) => {
         if (canceled) return
-        setProgress(total ? loaded / total : 0)
-      },
-    )
+        setError(String(err))
+      })
+      const unsubscribeProgress = uploadTask.subscribeProgress(
+        ({ loaded, total }) => {
+          if (canceled) return
+          setProgress(total ? loaded / total : 0)
+        },
+      )
 
-    onCleanup(() => {
-      canceled = true
-      unsubscribeProgress()
-    })
-  })
+      return () => {
+        canceled = true
+        unsubscribeProgress()
+      }
+    },
+  )
 
   const handleImageLoad = (event: Event) => {
     const img = event.target as HTMLImageElement
@@ -56,7 +60,7 @@ export default function ImageView(props: SolidNodeViewProps): JSX.Element {
       height={attrs().height ?? undefined}
       aspectRatio={aspectRatio()}
       onResizeEnd={(event) => props.setAttrs(event.detail)}
-      attr:data-selected={props.selected ? '' : undefined}
+      data-selected={props.selected ? '' : undefined}
       class="relative flex items-center justify-center box-border overflow-hidden my-2 group max-h-150 max-w-full min-h-16 min-w-16 outline-2 outline-transparent data-selected:outline-blue-500 outline-solid"
     >
       <Show when={url() && !error()}>

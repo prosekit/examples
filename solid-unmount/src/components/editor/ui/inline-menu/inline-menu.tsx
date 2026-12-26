@@ -1,3 +1,4 @@
+import type { JSX } from '@solidjs/web'
 import type { BasicExtension } from 'prosekit/basic'
 import type { Editor } from 'prosekit/core'
 import type { LinkAttrs } from 'prosekit/extensions/link'
@@ -8,7 +9,7 @@ import {
   InlinePopoverPositioner,
   InlinePopoverRoot,
 } from 'prosekit/solid/inline-popover'
-import { createSignal, Show, type JSX } from 'solid-js'
+import { createSignal, Show } from 'solid-js'
 
 import { Button } from '../button/index.ts'
 
@@ -102,7 +103,7 @@ export default function InlineMenu(): JSX.Element {
       >
         <InlinePopoverPositioner class="block overflow-visible w-min h-min z-50 ease-out transition-transform duration-100 motion-reduce:transition-none">
           <InlinePopoverPopup
-            attr:data-testid="inline-menu-main"
+            data-testid="inline-menu-main"
             class="box-border origin-(--transform-origin) transition-[opacity,scale] transition-discrete motion-reduce:transition-none data-[state=closed]:duration-150 data-[state=closed]:opacity-0 starting:opacity-0 data-[state=closed]:scale-95 starting:scale-95 duration-40 border border-gray-200 dark:border-gray-800 shadow-lg bg-[canvas] relative flex min-w-32 space-x-1 overflow-auto whitespace-nowrap rounded-lg p-1"
           >
             <Show when={items().bold}>
@@ -195,7 +196,7 @@ export default function InlineMenu(): JSX.Element {
               class="block overflow-visible w-min h-min z-50 ease-out transition-transform duration-100 motion-reduce:transition-none"
             >
               <InlinePopoverPopup
-                attr:data-testid="inline-menu-link"
+                data-testid="inline-menu-link"
                 class="box-border origin-(--transform-origin) transition-[opacity,scale] transition-discrete motion-reduce:transition-none data-[state=closed]:duration-150 data-[state=closed]:opacity-0 starting:opacity-0 data-[state=closed]:scale-95 starting:scale-95 duration-40 border border-gray-200 dark:border-gray-800 shadow-lg bg-[canvas] relative flex flex-col w-xs rounded-lg p-4 gap-y-2 items-stretch"
               >
                 <Show when={linkMenuOpen()}>
