@@ -12,7 +12,7 @@
     "loro-crdt": "^1.21.1",
     "loro-prosemirror": "^0.4.4",
     "prosekit": "^0.23.9",
-    "solid-js": "^1.9.21"
+    "solid-js": "^2.0.4"
   },
   "devDependencies": {
     "@egoist/tailwindcss-icons": "^1.9.2",
