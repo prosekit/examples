@@ -10,20 +10,20 @@
   },
   "dependencies": {
     "@solidjs/web": "^2.0.6",
-    "loro-crdt": "^1.21.1",
+    "loro-crdt": "^1.21.2",
     "loro-prosemirror": "^0.4.4",
     "prosekit": "^0.24.0",
     "solid-js": "^2.0.6"
   },
   "devDependencies": {
     "@egoist/tailwindcss-icons": "^1.9.2",
-    "@iconify-json/lucide": "^1.2.168",
+    "@iconify-json/lucide": "^1.2.169",
     "@solidjs/vite-plugin": "^3.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vite-plugin-wasm": "^3.6.0"
   }
 }
