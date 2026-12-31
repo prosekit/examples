@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@solidjs/web": "^2.0.6",
-    "prosekit": "^0.24.0",
+    "prosekit": "^0.25.1",
     "rehype-parse": "^9.0.1",
     "rehype-remark": "^10.0.1",
     "remark-gfm": "^4.0.1",
